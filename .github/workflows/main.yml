@@ -1,1 +1,22 @@
+name: Main workflow
 
+on:
+  push:
+    branches: ["main"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  inspect:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Show commit information
+        run: |
+          echo "Commit: $GITHUB_SHA"
+          echo "Commit message:"
+          git log -1 --pretty=%s
