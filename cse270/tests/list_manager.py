@@ -1,19 +1,22 @@
 my_list = []
 
 def initialize_list():
-    pass
+    my_list.clear()
 
 def get_list():
-    pass
+    return my_list
 
 def add_to_list(item):
-    pass
+    my_list.append(item)
 
 def remove_from_list(item):
-    pass
+    my_list.remove(item)
 
 def replace_item_in_list(item, replacement):
-    pass
+    index = my_list.index(item)
+    my_list[index] = replacement
 
 def get_item_at_position(position):
-    pass
+    if position < 1 or position > len(my_list):
+        raise ValueError("Position is outside the list")
+    return my_list[position - 1]
